@@ -1,0 +1,61 @@
+<div class="modal-overlay">
+    <div class="modal-content">
+        <h2>¿Cómo desea ingresar?</h2>
+        <form id="roleForm" action="/set-role" method="POST" class="role-selection-form">
+            
+            <div class="role-options">
+                
+                <label for="role-teacher" class="role-card role-profesor">
+                    <p>Profesor</p>
+                    <input type="radio" id="role-teacher" name="role" value="teacher" required>
+                </label>
+
+                <label for="role-student" class="role-card role-estudiante">
+                    <p>Estudiante</p>
+                    <input type="radio" id="role-student" name="role" value="student" required>
+                </label>
+
+            </div>
+
+            <button type="submit" id="continueBtn" disabled>Continuar</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const roleCards = document.querySelectorAll('.role-card');
+    const roleInputs = document.querySelectorAll('input[name="role"]');
+    const continueBtn = document.getElementById('continueBtn');
+
+    // Función para actualizar el estado del botón
+    function updateContinueButton() {
+        const isSelected = Array.from(roleInputs).some(input => input.checked);
+        continueBtn.disabled = !isSelected;
+    }
+
+    // 1. Escuchar CLIC en toda la TARJETA
+    roleCards.forEach(card => {
+        card.addEventListener('click', () => {
+            // Cuando se hace clic en la tarjeta, el input asociado se marca automáticamente
+            const input = card.querySelector('input[type="radio"]');
+            
+            // Si el input no estaba marcado, lo marcamos explícitamente y disparamos el evento
+            if (!input.checked) {
+                input.checked = true;
+                // Dispara el evento 'change' en el input para que el navegador actualice
+                input.dispatchEvent(new Event('change'));
+            }
+
+            // Actualizar el estado del botón después de la selección
+            updateContinueButton(); 
+        });
+    });
+
+    // 2. Escuchar el cambio (solo como fallback y para inicialización)
+    roleInputs.forEach(input => {
+        input.addEventListener('change', updateContinueButton);
+    });
+
+    // Inicializar el estado del botón al cargar la página
+    updateContinueButton();
+</script>

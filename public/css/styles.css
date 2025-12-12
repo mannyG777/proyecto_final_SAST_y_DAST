@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+nav a { margin-right: 10px; }
+.error { color: red; }
+label { display:block; margin:8px 0; }
+input { padding:6px; width:100%; max-width:320px; }
+button { padding:8px 12px; margin-top:8px; }

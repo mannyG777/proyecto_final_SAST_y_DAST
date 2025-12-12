@@ -1,0 +1,47 @@
+<h1>Crear Nuevo Curso</h1>
+
+<p><a href="/teacher" class="btn-back">← Volver al Panel de Profesor</a></p>
+
+<% if (error) { %>
+    <p class="error" style="color:red"><%= error %></p>
+<% } %>
+
+<form action="/create-course" method="POST" class="course-form" enctype="multipart/form-data"> 
+    
+    <label for="courseName">Nombre del Curso:</label>
+    <input 
+        type="text" 
+        id="courseName" 
+        name="courseName" 
+        required
+        placeholder="Ej: Introducción a Node.js"
+    >
+
+    <label for="courseDescription">Descripción Detallada:</label>
+    <textarea 
+        id="courseDescription" 
+        name="courseDescription" 
+        rows="6" 
+        required
+        placeholder="Describe el contenido del curso."
+    ></textarea>
+
+    <label for="courseImage">Imagen del Curso (Opcional):</label>
+    <input 
+        type="file" 
+        id="courseImage" 
+        name="courseImage" 
+        accept="image/*"
+    > 
+
+    <label for="contactInfo">Información de Contacto (Email/Teléfono):</label>
+    <input 
+        type="text" 
+        id="contactInfo" 
+        name="contactInfo" 
+        required
+        placeholder="tu.email@example.com"
+    >
+
+    <button type="submit" class="btn-publish-course">Publicar Curso</button>
+</form>
